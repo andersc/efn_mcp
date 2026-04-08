@@ -22,16 +22,19 @@ This is an unofficial tool. Not affiliated with EFN Ekonomikanalen AB. Content i
 <details>
 <summary>Claude Desktop</summary>
 
+Add the following to your Claude Desktop MCP configuration file:
+
 ```json
 {
   "mcpServers": {
     "efn": {
       "command": "uvx",
-      "args": ["--prerelease=allow", "efn-mcp"]
+      "args": ["--from", "git+https://github.com/andersc/efn_mcp.git", "--prerelease=allow", "efn-mcp"]
     }
   }
 }
 ```
+Restart Claude Desktop after saving the configuration.
 </details>
 
 <details>
@@ -42,12 +45,14 @@ This is an unofficial tool. Not affiliated with EFN Ekonomikanalen AB. Content i
   "mcpServers": {
     "efn": {
       "command": "uvx",
-      "args": ["--prerelease=allow", "efn-mcp"]
+      "args": ["--from", "git+https://github.com/andersc/efn_mcp.git", "--prerelease=allow", "efn-mcp"]
     }
   }
 }
 ```
 </details>
+
+> **Note:** The `--prerelease=allow` flag is required because this package depends on fastmcp 3.0 (currently in beta). This will no longer be needed once fastmcp 3.0 stable is released.
 
 ## 🛠️ MCP Tools
 

@@ -29,7 +29,7 @@ Add the following to your Claude Desktop MCP configuration file:
   "mcpServers": {
     "efn": {
       "command": "uvx",
-      "args": ["--from", "git+https://github.com/andersc/efn_mcp.git", "--prerelease=allow", "efn-mcp"]
+      "args": ["--prerelease=allow", "efn-mcp"]
     }
   }
 }
@@ -45,7 +45,7 @@ Restart Claude Desktop after saving the configuration.
   "mcpServers": {
     "efn": {
       "command": "uvx",
-      "args": ["--from", "git+https://github.com/andersc/efn_mcp.git", "--prerelease=allow", "efn-mcp"]
+      "args": ["--prerelease=allow", "efn-mcp"]
     }
   }
 }

@@ -1,0 +1,44 @@
+[project]
+name = "efn-mcp"
+dynamic = ["version"]
+description = "MCP server for EFN (Ekonomikanalen) - Swedish financial news, expert analysis, and market commentary"
+readme = "README.md"
+requires-python = ">=3.12"
+license = "MIT"
+dependencies = [
+    "fastmcp==3.0.0b1",
+    "httpx>=0.28.1,<1.0",
+    "pydantic>=2.0.0",
+    "tenacity>=9.0.0",
+    "beautifulsoup4>=4.12.0",
+    "lxml>=5.0.0",
+    "defusedxml>=0.7.1",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-asyncio>=0.23.0",
+    "respx>=0.21.0",
+]
+
+[project.scripts]
+efn-mcp = "efn_mcp:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/efn_mcp"]
+
+[tool.hatch.version]
+path = "src/efn_mcp/__init__.py"
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+markers = [
+    "integration: marks tests as integration tests (may hit real APIs)",
+]
